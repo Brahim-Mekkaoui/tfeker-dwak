@@ -1,0 +1,28 @@
+// Prisma Schema pour Tfeker Dwak
+// Base de données SQLite pour la simplicité de déploiement
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+ }
+
+model Reminder {
+  id              String    @id @default(uuid())
+  patientName     String?   // Nom du patient (optionnel)
+  phoneNumber     String    // Numéro WhatsApp avec indicatif (ex: 2126XXXXXXX)
+  medicationName  String    // Nom du médicament
+  reminderTime    String    // Heure de prise (format HH:MM, ex: "14:30")
+  frequency       String    // daily, alternate, specific_days
+  daysOfWeek      String?   // JSON string des jours si specific_days (ex: "[1,3,5]")
+  isActive        Boolean   @default(true)
+  lastSent        DateTime? // Dernier envoi
+  nextSend        DateTime  // Prochaine date d'envoi prévue
+  status          String    @default("pending") // pending, sent, failed
+  errorMessage    String?   // Message d'erreur si échec
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}

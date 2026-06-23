@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tfeker Dwak - Rappels Médicaments</title>
+    <meta name="description" content="Application de rappel de médicaments pour personnes âgées au Maroc">
+    <meta name="theme-color" content="#4CAF50">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="favicon.png">
+    
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-pills fa-4x"></i>
+            </div>
+            <h1>Tfeker Dwak</h1>
+            <p class="subtitle">Rappels Médicaments</p>
+            
+            <form id="loginForm" class="form">
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i>
+                        Mot de passe
+                    </label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        placeholder="Dakhal l mot de passe" 
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+                <button type="submit" class="btn btn-primary btn-large">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Dkhal
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Screen -->
+    <div id="mainScreen" class="screen hidden">
+        <div class="container">
+            <header class="header">
+                <h1>Tfeker Dwak</h1>
+                <button id="logoutBtn" class="btn btn-icon" title="Khroj">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </header>
+
+            <!-- Main Actions -->
+            <div class="actions">
+                <button id="addReminderBtn" class="btn btn-primary btn-large btn-action">
+                    <i class="fas fa-plus-circle fa-2x"></i>
+                    <span>Zid Rappel</span>
+                </button>
+                <button id="viewRemindersBtn" class="btn btn-secondary btn-large btn-action">
+                    <i class="fas fa-list fa-2x"></i>
+                    <span>Rappels Dyali</span>
+                </button>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats">
+                <div class="stat-card">
+                    <i class="fas fa-bell fa-2x"></i>
+                    <div class="stat-info">
+                        <span id="activeCount">0</span>
+                        <small>Rappels actifs</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle fa-2x"></i>
+                    <div class="stat-info">
+                        <span id="sentCount">0</span>
+                        <small>Envoyés</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Reminder Form Screen -->
+    <div id="addReminderScreen" class="screen hidden">
+        <div class="container">
+            <header class="header">
+                <button id="backToMainBtn" class="btn btn-icon">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1>Zid Rappel</h1>
+            </header>
+
+            <form id="addReminderForm" class="form">
+                <div class="form-group">
+                    <label for="medicationName">
+                        <i class="fas fa-pills"></i>
+                        Ism l dawa
+                    </label>
+                    <div class="input-with-voice">
+                        <input 
+                            type="text" 
+                            id="medicationName" 
+                            placeholder="Ex: Panadol" 
+                            required
+                        >
+                        <button type="button" id="voiceInputBtn" class="btn btn-icon btn-voice" title="Sawt">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phoneNumber">
+                        <i class="fas fa-phone"></i>
+                        Numéro WhatsApp
+                    </label>
+                    <input 
+                        type="tel" 
+                        id="phoneNumber" 
+                        placeholder="2126XXXXXXXX" 
+                        required
+                        pattern="[0-9]{12}"
+                    >
+                    <small>Format: 2126XXXXXXXX (avec indicatif)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="reminderTime">
+                        <i class="fas fa-clock"></i>
+                        Wa9t l akhra
+                    </label>
+                    <input 
+                        type="time" 
+                        id="reminderTime" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="frequency">
+                        <i class="fas fa-calendar-alt"></i>
+                        Tkarib
+                    </label>
+                    <select id="frequency" required>
+                        <option value="daily">Kul nhar</option>
+                        <option value="alternate">Nhar w nhar</option>
+                        <option value="specific_days">Ayam mou3ayanin</option>
+                    </select>
+                </div>
+
+                <div id="specificDaysGroup" class="form-group hidden">
+                    <label>
+                        <i class="fas fa-calendar-week"></i>
+                        Ayam
+                    </label>
+                    <div class="days-selector">
+                        <label class="day-checkbox">
+                            <input type="checkbox" name="days" value="1">
+                            <span>Lun</span>
+                        </label>
+                        <label class="day-checkbox">
+                            <input type="checkbox" name="days" value="2">
+                            <span>Mar</span>
+                        </label>
+                        <label class="day-checkbox">
+                            <input type="checkbox" name="days" value="3">
+                            <span>Mer</span>
+                        </label>
+                        <label class="day-checkbox">
+                            <input type="checkbox" name="days" value="4">
+                            <span>Jeu</span>
+                        </label>
+                        <label class="day-checkbox">
+                            <input type="checkbox" name="days" value="5">
+                            <span>Ven</span>
+                        </label>
+                        <label class="day-checkbox">
+                            <input type="checkbox" name="days" value="6">
+                            <span>Sam</span>
+                        </label>
+                        <label class="day-checkbox">
+                            <input type="checkbox" name="days" value="0">
+                            <span>Dim</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="patientName">
+                        <i class="fas fa-user"></i>
+                        Ism l marid (Optional)
+                    </label>
+                    <input 
+                        type="text" 
+                        id="patientName" 
+                        placeholder="Ex: Mohamed"
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-large">
+                    <i class="fas fa-save"></i>
+                    Sajel
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Reminders List Screen -->
+    <div id="remindersListScreen" class="screen hidden">
+        <div class="container">
+            <header class="header">
+                <button id="backToMainFromListBtn" class="btn btn-icon">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1>Rappels Dyali</h1>
+            </header>
+
+            <div id="remindersList" class="reminders-list">
+                <!-- Les rappels seront chargés ici -->
+            </div>
+
+            <div id="emptyState" class="empty-state hidden">
+                <i class="fas fa-inbox fa-4x"></i>
+                <p>Ma kayn walou rappel</p>
+                <button id="addFirstReminderBtn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Zid Rappel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+        <p>Tajal...</p>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <i class="fas fa-info-circle"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
